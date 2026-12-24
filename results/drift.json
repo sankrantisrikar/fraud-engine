@@ -1,0 +1,765 @@
+{
+ "about": {
+  "date": "2026-12-24T00:57:56+00:00",
+  "commit": "5f276f6",
+  "machine": "Apple M4, 10 cores, Darwin 27.0.0",
+  "python": "3.13.5",
+  "numpy": "2.5.5",
+  "scikit_learn": "1.10.0",
+  "seeds": [
+   1,
+   20
+  ],
+  "workers": 3,
+  "seconds": 241,
+  "load_average_before_and_after": [
+   5.9,
+   7.6
+  ]
+ },
+ "compared_with": "drift, weekly",
+ "conditions": {
+  "drift, weekly": {
+   "metrics": {
+    "pr_auc": {
+     "mean": 0.70147,
+     "half_width": 0.015429
+    },
+    "recall_at_1pct": {
+     "mean": 0.83368,
+     "half_width": 0.0095139
+    },
+    "expected_over_actual": {
+     "mean": 0.49904,
+     "half_width": 0.022395
+    },
+    "calibration_error": {
+     "mean": 0.52176,
+     "half_width": 0.022706
+    },
+    "cost": {
+     "mean": 365.45,
+     "half_width": 15.41
+    },
+    "cost_missed": {
+     "mean": 322.22,
+     "half_width": 16.238
+    },
+    "cost_reviews": {
+     "mean": 43.233,
+     "half_width": 2.6817
+    },
+    "frauds_caught": {
+     "mean": 0.57039,
+     "half_width": 0.022915
+    },
+    "value_caught": {
+     "mean": 0.76421,
+     "half_width": 0.016408
+    },
+    "reviews_per_day": {
+     "mean": 6.3886,
+     "half_width": 0.3838
+    },
+    "random_reviews": {
+     "mean": 0.0,
+     "half_width": 0.0
+    },
+    "frauds_found_at_random": {
+     "mean": 0.0,
+     "half_width": 0.0
+    },
+    "frauds": {
+     "mean": 747.0,
+     "half_width": 23.978
+    },
+    "payments": {
+     "mean": 105760.0,
+     "half_width": 120.66
+    },
+    "caught_as_seen_next_morning": {
+     "mean": 0.99954,
+     "half_width": 0.00044309
+    },
+    "caught_as_seen_30_days_later": {
+     "mean": 0.73198,
+     "half_width": 0.017725
+    },
+    "late_cost": {
+     "mean": 423.64,
+     "half_width": 27.378
+    },
+    "late_pr_auc": {
+     "mean": 0.74109,
+     "half_width": 0.019125
+    }
+   },
+   "minus drift, weekly": {
+    "pr_auc": {
+     "mean": 0.0,
+     "half_width": 0.0,
+     "p": 1.0
+    },
+    "recall_at_1pct": {
+     "mean": 0.0,
+     "half_width": 0.0,
+     "p": 1.0
+    },
+    "cost": {
+     "mean": 0.0,
+     "half_width": 0.0,
+     "p": 1.0
+    },
+    "expected_over_actual": {
+     "mean": 0.0,
+     "half_width": 0.0,
+     "p": 1.0
+    }
+   },
+   "cost_by_seed": [
+    330.2,
+    388.55,
+    405.42,
+    356.28,
+    334.34,
+    382.49,
+    345.56,
+    347.89,
+    320.92,
+    394.44,
+    433.82,
+    366.98,
+    362.38,
+    317.77,
+    388.71,
+    326.34,
+    380.95,
+    332.31,
+    393.92,
+    399.78
+   ]
+  },
+  "drift, every 4 weeks": {
+   "metrics": {
+    "pr_auc": {
+     "mean": 0.62956,
+     "half_width": 0.019631
+    },
+    "recall_at_1pct": {
+     "mean": 0.77688,
+     "half_width": 0.013284
+    },
+    "expected_over_actual": {
+     "mean": 0.44622,
+     "half_width": 0.023462
+    },
+    "calibration_error": {
+     "mean": 0.57751,
+     "half_width": 0.022438
+    },
+    "cost": {
+     "mean": 444.12,
+     "half_width": 23.156
+    },
+    "cost_missed": {
+     "mean": 400.79,
+     "half_width": 23.441
+    },
+    "cost_reviews": {
+     "mean": 43.327,
+     "half_width": 2.7762
+    },
+    "frauds_caught": {
+     "mean": 0.51337,
+     "half_width": 0.023738
+    },
+    "value_caught": {
+     "mean": 0.70296,
+     "half_width": 0.021025
+    },
+    "reviews_per_day": {
+     "mean": 6.1957,
+     "half_width": 0.38708
+    },
+    "random_reviews": {
+     "mean": 0.0,
+     "half_width": 0.0
+    },
+    "frauds_found_at_random": {
+     "mean": 0.0,
+     "half_width": 0.0
+    },
+    "frauds": {
+     "mean": 747.0,
+     "half_width": 23.978
+    },
+    "payments": {
+     "mean": 105760.0,
+     "half_width": 120.66
+    },
+    "caught_as_seen_next_morning": {
+     "mean": 0.99936,
+     "half_width": 0.00054135
+    },
+    "caught_as_seen_30_days_later": {
+     "mean": 0.67533,
+     "half_width": 0.021219
+    },
+    "late_cost": {
+     "mean": 582.0,
+     "half_width": 40.521
+    },
+    "late_pr_auc": {
+     "mean": 0.62571,
+     "half_width": 0.021896
+    }
+   },
+   "minus drift, weekly": {
+    "pr_auc": {
+     "mean": -0.071915,
+     "half_width": 0.010137,
+     "p": 6.5766e-12
+    },
+    "recall_at_1pct": {
+     "mean": -0.056801,
+     "half_width": 0.009092,
+     "p": 5.9971e-11
+    },
+    "cost": {
+     "mean": 78.667,
+     "half_width": 15.696,
+     "p": 2.4223e-09
+    },
+    "expected_over_actual": {
+     "mean": -0.052814,
+     "half_width": 0.012186,
+     "p": 2.4697e-08
+    }
+   },
+   "cost_by_seed": [
+    402.26,
+    495.71,
+    554.12,
+    437.35,
+    409.29,
+    463.87,
+    421.16,
+    399.85,
+    348.49,
+    489.25,
+    527.41,
+    492.81,
+    452.06,
+    410.41,
+    431.33,
+    451.42,
+    418.83,
+    401.7,
+    410.78,
+    464.29
+   ]
+  },
+  "drift, never": {
+   "metrics": {
+    "pr_auc": {
+     "mean": 0.43406,
+     "half_width": 0.026115
+    },
+    "recall_at_1pct": {
+     "mean": 0.59536,
+     "half_width": 0.021807
+    },
+    "expected_over_actual": {
+     "mean": 0.32353,
+     "half_width": 0.030171
+    },
+    "calibration_error": {
+     "mean": 0.70388,
+     "half_width": 0.02901
+    },
+    "cost": {
+     "mean": 666.01,
+     "half_width": 38.187
+    },
+    "cost_missed": {
+     "mean": 623.37,
+     "half_width": 39.733
+    },
+    "cost_reviews": {
+     "mean": 42.637,
+     "half_width": 4.3526
+    },
+    "frauds_caught": {
+     "mean": 0.34495,
+     "half_width": 0.032807
+    },
+    "value_caught": {
+     "mean": 0.52956,
+     "half_width": 0.034778
+    },
+    "reviews_per_day": {
+     "mean": 5.5276,
+     "half_width": 0.55227
+    },
+    "random_reviews": {
+     "mean": 0.0,
+     "half_width": 0.0
+    },
+    "frauds_found_at_random": {
+     "mean": 0.0,
+     "half_width": 0.0
+    },
+    "frauds": {
+     "mean": 747.0,
+     "half_width": 23.978
+    },
+    "payments": {
+     "mean": 105760.0,
+     "half_width": 120.66
+    },
+    "caught_as_seen_next_morning": {
+     "mean": 0.99909,
+     "half_width": 0.00077017
+    },
+    "caught_as_seen_30_days_later": {
+     "mean": 0.49048,
+     "half_width": 0.036916
+    },
+    "late_cost": {
+     "mean": 1049.7,
+     "half_width": 69.875
+    },
+    "late_pr_auc": {
+     "mean": 0.27845,
+     "half_width": 0.023106
+    }
+   },
+   "minus drift, weekly": {
+    "pr_auc": {
+     "mean": -0.26741,
+     "half_width": 0.023506,
+     "p": 1.3082e-15
+    },
+    "recall_at_1pct": {
+     "mean": -0.23832,
+     "half_width": 0.024288,
+     "p": 1.9662e-14
+    },
+    "cost": {
+     "mean": 300.55,
+     "half_width": 40.319,
+     "p": 2.7487e-12
+    },
+    "expected_over_actual": {
+     "mean": -0.17551,
+     "half_width": 0.027875,
+     "p": 5.2458e-11
+    }
+   },
+   "cost_by_seed": [
+    723.48,
+    685.75,
+    861.45,
+    560.27,
+    645.18,
+    830.04,
+    704.34,
+    643.82,
+    710.05,
+    618.85,
+    627.38,
+    706.31,
+    726.15,
+    563.9,
+    632.92,
+    700.07,
+    606.29,
+    603.0,
+    588.55,
+    582.33
+   ]
+  },
+  "no drift, weekly": {
+   "metrics": {
+    "pr_auc": {
+     "mean": 0.77329,
+     "half_width": 0.017191
+    },
+    "recall_at_1pct": {
+     "mean": 0.90037,
+     "half_width": 0.0092545
+    },
+    "expected_over_actual": {
+     "mean": 0.53471,
+     "half_width": 0.026403
+    },
+    "calibration_error": {
+     "mean": 0.48403,
+     "half_width": 0.026624
+    },
+    "cost": {
+     "mean": 183.97,
+     "half_width": 10.117
+    },
+    "cost_missed": {
+     "mean": 150.34,
+     "half_width": 10.275
+    },
+    "cost_reviews": {
+     "mean": 33.625,
+     "half_width": 1.9744
+    },
+    "frauds_caught": {
+     "mean": 0.5738,
+     "half_width": 0.026715
+    },
+    "value_caught": {
+     "mean": 0.89801,
+     "half_width": 0.0071189
+    },
+    "reviews_per_day": {
+     "mean": 5.1038,
+     "half_width": 0.29866
+    },
+    "random_reviews": {
+     "mean": 0.0,
+     "half_width": 0.0
+    },
+    "frauds_found_at_random": {
+     "mean": 0.0,
+     "half_width": 0.0
+    },
+    "frauds": {
+     "mean": 629.6,
+     "half_width": 30.087
+    },
+    "payments": {
+     "mean": 105650.0,
+     "half_width": 120.26
+    },
+    "caught_as_seen_next_morning": {
+     "mean": 0.99963,
+     "half_width": 0.00042604
+    },
+    "caught_as_seen_30_days_later": {
+     "mean": 0.81159,
+     "half_width": 0.01595
+    },
+    "late_cost": {
+     "mean": 168.33,
+     "half_width": 19.489
+    },
+    "late_pr_auc": {
+     "mean": 0.80348,
+     "half_width": 0.018174
+    }
+   },
+   "minus drift, weekly": {
+    "pr_auc": {
+     "mean": 0.07182,
+     "half_width": 0.022365,
+     "p": 2.009e-06
+    },
+    "recall_at_1pct": {
+     "mean": 0.066685,
+     "half_width": 0.014675,
+     "p": 1.1722e-08
+    },
+    "cost": {
+     "mean": -181.49,
+     "half_width": 17.343,
+     "p": 6.0637e-15
+    },
+    "expected_over_actual": {
+     "mean": 0.035674,
+     "half_width": 0.033062,
+     "p": 0.035879
+    }
+   },
+   "cost_by_seed": [
+    169.1,
+    197.81,
+    236.81,
+    170.32,
+    201.83,
+    162.05,
+    173.98,
+    209.75,
+    187.84,
+    194.63,
+    181.87,
+    185.8,
+    204.99,
+    151.29,
+    151.72,
+    205.97,
+    168.85,
+    167.48,
+    188.49,
+    168.74
+   ]
+  },
+  "no drift, every 4 weeks": {
+   "metrics": {
+    "pr_auc": {
+     "mean": 0.76856,
+     "half_width": 0.020833
+    },
+    "recall_at_1pct": {
+     "mean": 0.89659,
+     "half_width": 0.013837
+    },
+    "expected_over_actual": {
+     "mean": 0.53907,
+     "half_width": 0.030841
+    },
+    "calibration_error": {
+     "mean": 0.4799,
+     "half_width": 0.031456
+    },
+    "cost": {
+     "mean": 195.87,
+     "half_width": 11.883
+    },
+    "cost_missed": {
+     "mean": 161.6,
+     "half_width": 12.103
+    },
+    "cost_reviews": {
+     "mean": 34.275,
+     "half_width": 2.0743
+    },
+    "frauds_caught": {
+     "mean": 0.57885,
+     "half_width": 0.031653
+    },
+    "value_caught": {
+     "mean": 0.88678,
+     "half_width": 0.011072
+    },
+    "reviews_per_day": {
+     "mean": 5.1824,
+     "half_width": 0.30802
+    },
+    "random_reviews": {
+     "mean": 0.0,
+     "half_width": 0.0
+    },
+    "frauds_found_at_random": {
+     "mean": 0.0,
+     "half_width": 0.0
+    },
+    "frauds": {
+     "mean": 629.6,
+     "half_width": 30.087
+    },
+    "payments": {
+     "mean": 105650.0,
+     "half_width": 120.26
+    },
+    "caught_as_seen_next_morning": {
+     "mean": 0.99974,
+     "half_width": 0.00037073
+    },
+    "caught_as_seen_30_days_later": {
+     "mean": 0.80671,
+     "half_width": 0.018259
+    },
+    "late_cost": {
+     "mean": 173.77,
+     "half_width": 20.591
+    },
+    "late_pr_auc": {
+     "mean": 0.80415,
+     "half_width": 0.022519
+    }
+   },
+   "minus drift, weekly": {
+    "pr_auc": {
+     "mean": 0.067085,
+     "half_width": 0.023878,
+     "p": 1.1586e-05
+    },
+    "recall_at_1pct": {
+     "mean": 0.062912,
+     "half_width": 0.017146,
+     "p": 3.0585e-07
+    },
+    "cost": {
+     "mean": -169.58,
+     "half_width": 18.505,
+     "p": 6.8009e-14
+    },
+    "expected_over_actual": {
+     "mean": 0.040032,
+     "half_width": 0.035952,
+     "p": 0.03095
+    }
+   },
+   "cost_by_seed": [
+    218.33,
+    182.69,
+    243.67,
+    174.3,
+    212.72,
+    163.46,
+    195.2,
+    211.73,
+    210.02,
+    236.29,
+    214.04,
+    202.08,
+    223.66,
+    161.37,
+    166.58,
+    192.81,
+    164.7,
+    179.26,
+    199.32,
+    165.17
+   ]
+  },
+  "no drift, never": {
+   "metrics": {
+    "pr_auc": {
+     "mean": 0.73199,
+     "half_width": 0.023742
+    },
+    "recall_at_1pct": {
+     "mean": 0.87286,
+     "half_width": 0.015639
+    },
+    "expected_over_actual": {
+     "mean": 0.55922,
+     "half_width": 0.038808
+    },
+    "calibration_error": {
+     "mean": 0.47132,
+     "half_width": 0.038829
+    },
+    "cost": {
+     "mean": 214.2,
+     "half_width": 17.03
+    },
+    "cost_missed": {
+     "mean": 174.06,
+     "half_width": 18.297
+    },
+    "cost_reviews": {
+     "mean": 40.142,
+     "half_width": 3.5062
+    },
+    "frauds_caught": {
+     "mean": 0.59381,
+     "half_width": 0.042168
+    },
+    "value_caught": {
+     "mean": 0.87318,
+     "half_width": 0.017564
+    },
+    "reviews_per_day": {
+     "mean": 5.8238,
+     "half_width": 0.49216
+    },
+    "random_reviews": {
+     "mean": 0.0,
+     "half_width": 0.0
+    },
+    "frauds_found_at_random": {
+     "mean": 0.0,
+     "half_width": 0.0
+    },
+    "frauds": {
+     "mean": 629.6,
+     "half_width": 30.087
+    },
+    "payments": {
+     "mean": 105650.0,
+     "half_width": 120.26
+    },
+    "caught_as_seen_next_morning": {
+     "mean": 0.99986,
+     "half_width": 0.00028361
+    },
+    "caught_as_seen_30_days_later": {
+     "mean": 0.79998,
+     "half_width": 0.032074
+    },
+    "late_cost": {
+     "mean": 193.19,
+     "half_width": 18.308
+    },
+    "late_pr_auc": {
+     "mean": 0.75546,
+     "half_width": 0.023955
+    }
+   },
+   "minus drift, weekly": {
+    "pr_auc": {
+     "mean": 0.030517,
+     "half_width": 0.021392,
+     "p": 0.0075949
+    },
+    "recall_at_1pct": {
+     "mean": 0.039184,
+     "half_width": 0.014187,
+     "p": 1.4345e-05
+    },
+    "cost": {
+     "mean": -151.25,
+     "half_width": 18.046,
+     "p": 3.4035e-13
+    },
+    "expected_over_actual": {
+     "mean": 0.060182,
+     "half_width": 0.035291,
+     "p": 0.002047
+    }
+   },
+   "cost_by_seed": [
+    276.09,
+    189.48,
+    263.68,
+    198.7,
+    184.64,
+    206.88,
+    223.51,
+    207.84,
+    212.27,
+    268.45,
+    291.37,
+    202.33,
+    236.64,
+    184.0,
+    199.92,
+    200.65,
+    190.21,
+    156.81,
+    223.06,
+    167.53
+   ]
+  }
+ },
+ "references": {
+  "review nothing": {
+   "mean": 1291.0,
+   "half_width": 55.448
+  },
+  "perfect reviewer": {
+   "mean": 37.858,
+   "half_width": 1.598
+  }
+ },
+ "extra_comparisons": {
+  "drift: never minus weekly": {
+   "mean": 300.55,
+   "half_width": 40.319,
+   "p": 2.7487e-12
+  },
+  "no drift: never minus weekly": {
+   "mean": 30.238,
+   "half_width": 16.641,
+   "p": 0.001201
+  }
+ }
+}

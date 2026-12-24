@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-mode" content="live">
+<title>Fraud Engine</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="loading">
+<div class="replay-notice" id="replay-notice" hidden></div>
+<header>
+  <div>
+    <h1>Fraud Engine</h1>
+    <p>What the model believed at the time, and what the late labels showed. Simulated payments.</p>
+  </div>
+  <button id="guide-start" class="primary" type="button" disabled>Guided demo</button>
+</header>
+
+<main>
+  <p id="problem" role="alert" hidden></p>
+  <p id="waiting" role="status">Replaying 150 days of payments. This takes 5 to 20 seconds.</p>
+
+  <div id="results">
+    <section id="queue" class="sheet" aria-label="Review queue">
+      <form id="controls" aria-label="Settings">
+        <label class="wide">What the model learns from <select id="scenario"></select></label>
+        <label for="capacity">Reviews a day: <output id="capacity-text" for="capacity"></output>
+          <input id="capacity" type="range" min="0" max="20" value="10"></label>
+        <label for="day">Day <output id="day-text" for="day"></output> of 149
+          <input id="day" type="range" min="45" max="149" value="113"></label>
+      </form>
+      <fieldset id="views">
+        <legend>What is known</legend>
+        <label><input type="radio" name="view" value="morning" checked><span>Next morning</span></label>
+        <label><input type="radio" name="view" value="later"><span>30 days later</span></label>
+        <label><input type="radio" name="view" value="truth"><span>The truth</span></label>
+      </fieldset>
+      <p id="headline" aria-live="polite"></p>
+      <div class="legend" id="queue-legend" aria-hidden="true"></div>
+      <div class="plot" id="queue-plot"></div>
+      <p class="note" id="queue-note"></p>
+    </section>
+
+    <section id="money" class="sheet" aria-label="Cost">
+      <h2>Cost per day, by capacity</h2>
+      <p class="note">Simulated money, all 105 measured days. The model learned from a queue of 20; the slider changes only who is reviewed.</p>
+      <div class="legend" aria-hidden="true">
+        <span><i class="key total"></i>Total</span>
+        <span><i class="key missed-area"></i>Missed fraud</span>
+        <span><i class="key reviews-area"></i>Reviews</span>
+        <span><i class="key perfect"></i>Perfect reviewer</span>
+      </div>
+      <div class="plot" id="cost-plot"></div>
+      <input id="capacity-again" type="range" min="0" max="20" value="10" aria-label="Reviews a day, same slider as above">
+      <dl id="facts"></dl>
+    </section>
+
+    <section id="weekly" class="sheet" aria-label="Fraud per week">
+      <h2>Fraud per week: expected and known</h2>
+      <div class="legend" id="week-legend" aria-hidden="true"></div>
+      <div class="plot" id="week-plot"></div>
+      <p class="note" id="week-note"></p>
+    </section>
+
+    <section id="evidence" class="sheet" aria-label="Twenty worlds">
+      <h2>Not just this run</h2>
+      <p class="note">Average of 20 simulated worlds with 20 reviews a day. ± is a 95% interval. Reviewing nothing costs <b id="nothing"></b>.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Results of 20 worlds">
+        <table id="evidence-table"></table>
+      </div>
+    </section>
+
+    <section id="list" class="sheet" aria-label="Payments of this day">
+      <h2 id="list-title"></h2>
+      <p class="note">The highest priorities, every review and every fraud known in the chosen view, in time order.</p>
+      <p class="swipe">Swipe the table sideways to see all columns.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Payments">
+        <table id="list-table"></table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<aside id="guide" aria-label="Guided demo" hidden>
+  <div>
+    <p id="guide-count"></p>
+    <h2 id="guide-title" tabindex="-1"></h2>
+    <p id="guide-text"></p>
+  </div>
+  <div class="buttons">
+    <button id="guide-next" class="primary" type="button">Next</button>
+    <button id="guide-close" type="button">Close</button>
+  </div>
+</aside>
+<script src="app.js"></script>
+</body>
+</html>
