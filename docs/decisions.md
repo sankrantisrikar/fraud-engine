@@ -108,3 +108,4 @@ Blocking a card after a caught fraud (later payments of the same thief are count
   - Day 113 was picked as a clear example, and the page says so. Seed 1 was fixed before the page existed.
   - Every quiet dot in the first version was a fraud, because only important payments were drawn. That gave the answer away, so a random 5% of ordinary payments is drawn too.
 - **2026-12-24, planted bugs:** the first run missed 1 of 19: training on reviewed rows also took frauds that customers had reported. No test had both reports and that setting. A test was added. The benchmark was not affected, because it uses that setting only without reports.
+- **2026-12-24, one thread:** in a clean clone on a busy machine the first replay took 72 seconds, because the tree library started ten threads. It now uses one: 19 seconds under a similar load. The answers for three scenarios were compared byte by byte with the recording and are identical.

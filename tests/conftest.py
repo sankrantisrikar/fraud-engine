@@ -1,14 +1,11 @@
-import os
 import threading
 
-os.environ.setdefault("OMP_NUM_THREADS", "2")
+import numpy as np
+import pytest
 
-import numpy as np  # noqa: E402
-import pytest  # noqa: E402
-
-from fraud.features import stream  # noqa: E402
-from fraud.server import start  # noqa: E402
-from fraud.world import make_world  # noqa: E402
+from fraud.features import stream
+from fraud.server import start
+from fraud.world import make_world
 
 
 @pytest.fixture(scope="session")
