@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from fraud import view
-from fraud.server import ROUTES
+from fraud.server import ROUTES, STATIC
 from fraud.view import CAPACITIES, build, options, payments
 
 
@@ -74,3 +74,10 @@ def test_no_reviews_costs_all_the_fraud(late):
 
 def test_every_route_answers(link):
     assert all(ask(link, path[1:])[0] == 200 for path in ROUTES)
+
+
+def test_replay_uses_the_current_page():
+    """After changing the page, record again: make record."""
+    replay = STATIC.parent.parent / "docs" / "demo"
+    for name in ("app.js", "style.css"):
+        assert (replay / name).read_bytes() == (STATIC / name).read_bytes()

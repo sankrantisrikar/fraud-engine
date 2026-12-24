@@ -14,7 +14,7 @@ cd fraud-engine
 make demo
 ```
 
-Needs Python 3.13 (tested on macOS TESTED_LINUX). No API key and no account. All payments, frauds and prices are invented.
+Needs Python 3.13 (tested on macOS and in a 2-core Linux container). No API key and no account. All payments, frauds and prices are invented.
 
 ## The problem
 
@@ -71,7 +71,7 @@ Methods, all tables and raw files: [docs/benchmarks.md](docs/benchmarks.md).
 
 ## What was tested
 
-TEST_COUNT automated tests, including these attempts to break it:
+63 automated tests, including these attempts to break it:
 
 | Attempt | Result |
 |---|---|
