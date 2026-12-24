@@ -41,4 +41,4 @@ Fraud labels arrive late, and only for payments somebody checked or a customer r
 ## Resume bullets
 
 - Built a time-ordered fraud replay with delayed and selective labels, cost-based review decisions and weekly retraining; over 20 simulated worlds, late labels halved the model's expected fraud and raised assumed cost by 34% (paired difference $93 ± 19 per 1,000 payments).
-- Showed by simulation that two common remedies, random exploration and always filling the review queue, did not lower cost at 0.7% fraud, and guarded the replay against leakage with future-replacement, one-by-one and label-shuffle tests plus MUTANTS planted bugs.
+- Showed by simulation that two common remedies, random exploration and always filling the review queue, did not lower cost at 0.7% fraud, and guarded the replay against leakage with future-replacement, one-by-one and label-shuffle tests plus 19 planted bugs.

@@ -97,6 +97,15 @@ def test_reviewed_rows_only_never_uses_an_unreviewed_payment(world, runs):
     assert weights[past.lucky[rows]].sum() == pytest.approx(((world.day >= 20) & (world.day < 80)).sum(), rel=0.2)
 
 
+def test_reviewed_rows_only_also_leaves_out_reported_frauds(world, features):
+    """With reports there are known frauds that nobody reviewed. This setting must still skip them."""
+    replay = Replay(world, features, Setup(model="rules", unknown_is_honest=False))
+    past = replay.run()
+    rows, _, _ = replay.known_rows(replay.days(0, 80), 80)
+    assert (world.fraud & (past.known_from <= 80) & ~past.reviewed)[: replay.starts[80]].sum() > 20
+    assert past.reviewed[rows].all()
+
+
 @pytest.mark.parametrize("name", SETUPS)
 def test_never_more_reviews_than_places(world, runs, name):
     past, setup = runs[name].past, SETUPS[name]

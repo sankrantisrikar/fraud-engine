@@ -4,7 +4,8 @@
 const $ = (id) => document.getElementById(id);
 const REPLAY = document.querySelector('meta[name="app-mode"]').content === "replay";
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const state = { scenario: "late", capacity: 8, day: 113, view: "morning" };
+const USUAL = 10; // slider position of 20 reviews a day
+const state = { scenario: "late", capacity: USUAL, day: 113, view: "morning" };
 const answers = {}; // scenario -> what the server sent
 let options, evidence, result, latestRequest = 0, step = 0;
 
@@ -321,19 +322,19 @@ addEventListener("resize", () => {
 // ---------- guided demo ----------
 const STEPS = [
   { title: "One day at the review desk", look: "queue", show: { scenario: "late", view: "morning" },
-    text: () => `Each mark is a payment on day ${state.day}, picked as a clear example. The model found ${today().reviews[8]} worth a review, and ${today().caught[8]} were fraud. The grey ones are unknown. Training counts them as honest.` },
+    text: () => `Each mark is a payment on day ${state.day}, picked as a clear example. The model found ${today().reviews[USUAL]} worth a review, and ${today().caught[USUAL]} were fraud. The grey ones are unknown. Training counts them as honest.` },
   { title: "Thirty days later", look: "queue", show: { scenario: "late", view: "later" },
-    text: () => `Customers have reported ${today().known_later[8] - today().caught[8]} more frauds from that day. It looked perfect, and it was not.` },
+    text: () => `Customers have reported ${today().known_later[USUAL] - today().caught[USUAL]} more frauds from that day. It looked perfect, and it was not.` },
   { title: "Some labels never come", look: "queue", show: { scenario: "late", view: "truth" },
-    text: () => `${today().frauds - today().known_later[8]} more frauds were still unknown after 30 days, or never reported at all. Only a simulation can show these. A real team would not see them.` },
+    text: () => `${today().frauds - today().known_later[USUAL]} more frauds were still unknown after 30 days, or never reported at all. Only a simulation can show these. A real team would not see them.` },
   { title: "So the model doubts real fraud", look: "weekly", show: { scenario: "late", view: "truth" },
     text: () => `It was taught that many frauds were honest. Over all weeks it expected ${Math.round(result.whole.expected)} frauds, and there were ${result.whole.frauds}.` },
   { title: "How many reviewers?", look: "money", show: { scenario: "late", view: "truth", capacity: 2 },
     text: () => `With ${options.capacities[2]} reviews a day the cost is ${dollars(result.cost.total[2])} a day. Move the slider under the chart. From about 20 the curve is flat: the model sees nothing else worth checking.` },
   { title: "The obvious fix costs more", look: "money", show: { scenario: "fill", view: "truth" },
-    text: () => `Force people to use every place. They catch ${result.whole.caught[8]} frauds, not ${answers.late.whole.caught[8]}. But they also check many honest customers, so the cost per day goes from ${dollars(answers.late.cost.total[8])} to ${dollars(result.cost.total[8])}.` },
+    text: () => `Force people to use every place. They catch ${result.whole.caught[USUAL]} frauds, not ${answers.late.whole.caught[USUAL]}. But they also check many honest customers, so the cost per day goes from ${dollars(answers.late.cost.total[USUAL])} to ${dollars(result.cost.total[USUAL])}.` },
   { title: "Looks perfect, fails", look: "money", show: { scenario: "reviews", view: "truth" },
-    text: () => `Now nobody reports fraud, so the model learns only from its own choices. It seems to catch ${percent(result.whole.caught[8], result.whole.known_morning[8])}, and really catches ${percent(result.whole.caught[8], result.whole.frauds)}. Reviewing some payments at random did not rescue it.` },
+    text: () => `Now nobody reports fraud, so the model learns only from its own choices. It seems to catch ${percent(result.whole.caught[USUAL], result.whole.known_morning[USUAL])}, and really catches ${percent(result.whole.caught[USUAL], result.whole.frauds)}. Reviewing some payments at random did not rescue it.` },
   { title: "What late and missing labels cost", look: "evidence", show: { scenario: "prompt", view: "truth" },
     text: () => `If every label came the next morning, the cost per 1,000 payments would be ${dollars(evidence.rows.prompt.cost.mean)}, not ${dollars(evidence.rows.late.cost.mean)}. That is the average of 20 simulated worlds. Real fraud will give other numbers.` },
 ];
@@ -353,7 +354,7 @@ async function showStep(number) {
   $("guide-title").textContent = now.title;
   $("guide-text").textContent = "";
   $("guide-next").textContent = step + 1 < STEPS.length ? "Next" : "Finish";
-  Object.assign(state, { capacity: 8, day: 113 }, now.show);
+  Object.assign(state, { capacity: USUAL, day: 113 }, now.show);
   await load(now.look);
   if (document.body.dataset.state === "ready" && STEPS[step] === now) $("guide-text").textContent = now.text();
 }

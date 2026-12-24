@@ -1,7 +1,7 @@
 # make demo     open the simulated review desk in a browser
 # make test     every test (browser tests are skipped if no browser is installed)
 # make lint     check the code and that the docs match the saved results
-# make bench    rerun every experiment, about 10 minutes, and refresh the tables in the docs
+# make bench    rerun every experiment, about 21 minutes, and refresh the tables in the docs
 # make mutants  plant bugs one at a time and check that the tests notice
 # make record   re-record the screenshot, video and static replay
 PY := .venv/bin/python

@@ -102,3 +102,9 @@ Blocking a card after a caught fraud (later payments of the same thief are count
   - Late labels made the model doubt real fraud so much that it left more than half of the review places empty. One condition was added to test the obvious remedy: always fill the queue.
   - The trial already showed random exploration not helping. The planned conditions were kept as they were.
 - **2026-12-24, found by a test, before any benchmark:** random reviews first had a daily limit of their own. On busy draws the limit cut some off, so the real chance was about 20% lower than the chance used as a training weight. The limit was removed; only the total capacity limits them now.
+- **2026-12-24, after the benchmark:** no model setting, price or condition was changed after the results. Two results went against what we expected, and both are kept: random exploration did not pay for itself, and always filling the queue cost more.
+- **2026-12-24, the page:**
+  - The capacity slider keeps the model that a queue of 20 taught. Real feedback would need a new replay for every slider position. The capacity experiment checks this shortcut: costs differ by about $1 per 1,000 payments.
+  - Day 113 was picked as a clear example, and the page says so. Seed 1 was fixed before the page existed.
+  - Every quiet dot in the first version was a fraud, because only important payments were drawn. That gave the answer away, so a random 5% of ordinary payments is drawn too.
+- **2026-12-24, planted bugs:** the first run missed 1 of 19: training on reviewed rows also took frauds that customers had reported. No test had both reports and that setting. A test was added. The benchmark was not affected, because it uses that setting only without reports.

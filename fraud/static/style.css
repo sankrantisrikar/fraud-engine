@@ -125,7 +125,7 @@ input[type=range], input[type=radio] { accent-color: var(--accent); }
 .bar-missed { fill: var(--no-wash); stroke: var(--no); stroke-width: 1.5; }
 .tick-expected { stroke: var(--belief); stroke-width: 3.5; }
 
-#capacity-again { display: block; width: 100%; height: 36px; margin: 0; }
+#capacity-again { display: block; width: calc(100% - 46px); height: 36px; margin: 0 2px 0 44px; } /* in line with the chart */
 #facts { margin-top: var(--s2); }
 #facts div { display: flex; justify-content: space-between; gap: var(--s3); padding: .35rem 0; border-top: 1px solid var(--line); }
 #facts dt { color: var(--soft); }
@@ -144,7 +144,7 @@ td.yes { color: var(--yes); font-weight: 600; }
 td.no { color: var(--no); font-weight: 600; }
 td.soft { color: var(--soft); }
 
-#guide { position: fixed; z-index: 6; bottom: 0; left: 50%; transform: translateX(-50%); width: min(1280px, 100%); display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding: var(--s3) var(--s4); background: #211a30; color: #f3f0f8; border-radius: var(--radius) var(--radius) 0 0; }
+#guide { position: fixed; z-index: 6; bottom: 0; left: 50%; transform: translateX(-50%); width: min(1280px, 100%); display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding: var(--s3) var(--s4); background: #211a30; color: #f3f0f8; border: 1px solid #6c6085; border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; }
 #guide-title:focus { outline: none; }
 #guide-count { font-size: .9rem; color: #cfc6e0; }
 #guide .buttons { display: flex; gap: var(--s2); flex: none; }

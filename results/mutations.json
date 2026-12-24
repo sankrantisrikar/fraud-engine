@@ -1,0 +1,24 @@
+{
+ "clean_copy_passes": true,
+ "caught": {
+  "a payment sees itself in its features": true,
+  "the 24-hour window never forgets": true,
+  "a shared device counts its own card": true,
+  "training sees labels before they arrive": true,
+  "a report is known the day it is made, a day early": true,
+  "training overlaps the calibration week": true,
+  "the threshold is chosen on the coming week": true,
+  "training on reviewed rows takes every known fraud": true,
+  "random reviews are not weighted": true,
+  "honest payments are reported as fraud": true,
+  "small frauds are reported as often as large ones": true,
+  "what-if ignores the capacity": true,
+  "the desk never fills up": true,
+  "places are not used up between payments": true,
+  "the threshold is one day's worth, not a week's": true,
+  "break-even forgets the annoyed customer": true,
+  "missed fraud counts reviewed fraud": true,
+  "recall is read at a 10% false positive rate": true,
+  "a reversed score is accepted by the calibration": true
+ }
+}

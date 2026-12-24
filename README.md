@@ -43,16 +43,29 @@ flowchart LR
 
 ## Results
 
-Gradient boosting unless stated, 20 reviews a day, days 45 to 149. Mean of 20 simulated worlds, about 106,000 payments and 700 frauds in each; ± is a 95% interval over worlds. **Costs use assumed prices:** a missed fraud costs its amount plus $15, a review $5, and an honest customer who is checked another $5.
+Gradient boosting unless stated, 20 reviews a day, days 45 to 149. Mean of 20 simulated worlds, about 106,000 payments and 750 frauds in each; ± is a 95% interval over worlds. **Costs use assumed prices:** a missed fraud costs its amount plus $15, a review $5, and an honest customer who is checked another $5.
 
 <!-- table:main -->
+| What the model learned from | Cost per 1,000 payments | Fraud value stopped | PR-AUC | Recall at 1% FPR | Expected ÷ actual fraud |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Labels 21 days late, some never** (the normal case) | $365 ± 15 | 76% ± 2 | 0.70 ± 0.02 | 0.83 ± 0.01 | 0.50 ± 0.02 |
+| Every label the next morning | $272 ± 15 | 86% ± 1 | 0.81 ± 0.01 | 0.90 ± 0.01 | 0.93 ± 0.01 |
+| Labels 90 days late | $529 ± 37 | 63% ± 3 | 0.58 ± 0.02 | 0.73 ± 0.02 | 0.34 ± 0.02 |
+| Late labels, always fill the queue | $446 ± 16 | 77% ± 1 | 0.75 ± 0.01 | 0.86 ± 0.01 | 0.65 ± 0.01 |
+| Late labels, never retrained | $666 ± 38 | 53% ± 3 | 0.43 ± 0.03 | 0.60 ± 0.02 | 0.32 ± 0.03 |
+| Labels only from reviews | $785 ± 37 | 42% ± 4 | 0.32 ± 0.03 | 0.46 ± 0.03 | 0.18 ± 0.02 |
+| Only from reviews, 30% of them random | $790 ± 35 | 47% ± 4 | 0.36 ± 0.03 | 0.49 ± 0.02 | 0.21 ± 0.02 |
+| Late labels, logistic regression | $499 ± 17 | 67% ± 2 | 0.49 ± 0.02 | 0.67 ± 0.02 | 0.41 ± 0.02 |
+| Late labels, fixed rules | $1,024 ± 37 | 23% ± 1 | 0.21 ± 0.02 | 0.30 ± 0.01 | 0.32 ± 0.02 |
+| Perfect reviewer, same capacity | $38 ± 2 | – | – | – | – |
+| Review nothing | $1,291 ± 55 | 0% | – | – | – |
 <!-- end -->
 
 - **Late and missing labels raise the cost by about a third.** Paired by world, the difference to prompt labels is $93 ± 19 per 1,000 payments.
 - **The model learns to doubt real fraud.** It expects half of the frauds that really happen. So it uses only 6 of its 20 review places.
 - **The obvious fix costs more.** Forcing people to use all places catches more frauds (71% instead of 57%) but not more money, and honest customers pay for it: $81 ± 22 more.
 - **Random reviews did not help.** Drawing 30% of the reviews at random found about 3 frauds in 105 days. They changed nothing in one setting and added about $190 in the other. With fraud this rare, uniform draws are nearly always honest payments.
-- **The reports look best when things are worst.** With labels only from reviews, the team sees 100% of known frauds caught. The truth is 21%.
+- **The reports look perfect when things are worst.** With labels only from reviews, the team sees 100% of known frauds caught. The truth is 21%.
 
 Methods, all tables and raw files: [docs/benchmarks.md](docs/benchmarks.md).
 
@@ -68,7 +81,7 @@ TEST_COUNT automated tests, including these attempts to break it:
 | Compare features with a slow version written from the definition | Equal for 600 random payments and every fraud |
 | Shuffle the answers | PR-AUC falls to the base rate, so no feature leaks the answer |
 | Check the weights of random reviews | **Failed at first:** a daily limit made the real chance 20% lower than the weight said. Fixed before any benchmark |
-| Plant MUTANTS bugs one at a time ([script](scripts/mutation_check.py)) | MUTANT_RESULT |
+| Plant 19 bugs one at a time ([script](scripts/mutation_check.py)) | All 19 caught. The first attempt missed one, so a test was added |
 
 ## Design trade-offs
 
@@ -96,8 +109,8 @@ TEST_COUNT automated tests, including these attempts to break it:
 | `make demo` | The app, on a free local port |
 | `make test` | All tests. Browser tests are skipped if no browser is installed |
 | `make lint` | Style, and that every table matches its result file |
-| `make bench` | Every experiment, about BENCH_MINUTES minutes, then refreshes the tables |
-| `make mutants` | Plants MUTANTS bugs and checks that the tests notice |
+| `make bench` | Every experiment, about 21 minutes, then refreshes the tables |
+| `make mutants` | Plants 19 bugs and checks that the tests notice |
 | `make record` | Re-creates the screenshot, video and replay |
 
 `fraud/` is the library, server and page. `bench/` writes `results/`. Design history is in [docs/decisions.md](docs/decisions.md), interview notes in [docs/interview.md](docs/interview.md).

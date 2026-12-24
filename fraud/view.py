@@ -14,7 +14,7 @@ from .replay import NEVER, WARM_UP, Replay, Setup, what_if
 from .world import CATEGORIES, DAYS, PATTERNS, make_world
 
 SEED = 1
-CAPACITIES = [0, 2, 4, 6, 8, 10, 12, 15, 20, 25, 30, 40]
+CAPACITIES = list(range(0, 41, 2))
 MODEL_CAPACITY = 20  # the replay that taught the model
 LATER = 30  # days
 RESULTS = Path(__file__).resolve().parent.parent / "results"

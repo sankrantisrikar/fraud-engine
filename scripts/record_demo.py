@@ -89,9 +89,9 @@ def walk(page) -> None:
         page.wait_for_timeout(1000)
         if step == SLIDER_STEP:
             page.wait_for_timeout(seconds * 400)
-            move_capacity(page, 7)
+            move_capacity(page, 9)
             page.wait_for_timeout(700)
-            move_capacity(page, -7)
+            move_capacity(page, -9)
             page.wait_for_timeout(seconds * 300)
         else:
             page.wait_for_timeout(seconds * 1000)
