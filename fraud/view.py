@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 import threading
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 
 import numpy as np
@@ -38,7 +38,7 @@ def options() -> dict:
     }
 
 
-@lru_cache(maxsize=1)
+@cache
 def payments():
     world = make_world(SEED)
     return world, stream(world)
@@ -49,7 +49,7 @@ def scenario(name: str) -> dict:
         return build(name)
 
 
-@lru_cache(maxsize=None)
+@cache
 def build(name: str) -> dict:
     world, features = payments()
     replay = Replay(world, features, SCENARIOS[name][1])
@@ -91,11 +91,12 @@ def cost_per_day(replay: Replay, reviewed) -> dict:
     world, rows = replay.world, replay.days(WARM_UP, DAYS)
     days = DAYS - WARM_UP
     each = [money(world, choice, rows) for choice in reviewed]
+    perfect = [money(world, perfect_reviews(world, capacity), rows) for capacity in CAPACITIES]
     return {
         "missed": [round(cost["missed"] / days) for cost in each],
         "reviews": [round(cost["reviews"] / days) for cost in each],
         "total": [round(cost["total"] / days) for cost in each],
-        "perfect": [round(money(world, perfect_reviews(world, capacity), rows)["total"] / days) for capacity in CAPACITIES],
+        "perfect": [round(cost["total"] / days) for cost in perfect],
     }
 
 

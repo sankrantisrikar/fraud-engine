@@ -103,7 +103,8 @@ Drift means that gift card fraud starts on day 90, account takeovers become smal
 <!-- table:late -->
 <!-- end -->
 
-DRIFT_NOTES
+- Never retraining costs $301 ± 40 more with drift and $30 ± 17 more without it. Most of the value of retraining here comes from the change in fraud.
+- Compare only rows with the same kind of world. The world with drift also contains more fraud after day 90, so its costs are higher for that reason too.
 
 ## 6. Capacity
 
